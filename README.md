@@ -20,92 +20,77 @@ Built and configured a secure WireGuard VPN infrastructure by deploying an Ubunt
 <h2>Setup walk-through:</h2>
 
 <p align="center">
-HomeLab Topology: <br/>
-<img src="https://i.imgur.com/WuVU9vN.png" height="80%" width="80%" alt="Logical Topology"/>
+Topology Diagram: <br/>
+<img src="https://i.imgur.com/zSbLw0C.png" height="80%" width="80%" alt="Logical Topology"/>
 <br />
 <br />
-Created and configured virtual machines on VirtualBox: <br/>
-<img src="https://i.imgur.com/NctPrT9.png" height="80%" width="80%" alt="Virtual Machines"/>
+Configuring Ubuntu VPS on VULTR: <br/>
+<img src="https://i.imgur.com/6gzf5ip.png" height="80%" width="80%" alt="Configuring Ubuntu VPS on VULTR"/>
+<img src="https://i.imgur.com/YXwPj3M.png" height="80%" width="80%" alt="Configuring Ubuntu VPS on VULTR"/>
 <br />
 <br />
-Installed Ubuntu server and modified the netplan configuration by statically assigning the IP address and other network parameters: <br/>
-<img src="https://i.imgur.com/g9jWBTA.png" height="80%" width="80%" alt="netplan configuration"/>
+Deploying VPS on VULTR: <br/>
+<img src="https://i.imgur.com/rzT1gpk.png" height="80%" width="80%" alt="VPS Deployed"/>
 <br />
 <br />
-Configured Splunk on Ubuntu Server and verified Splunk Service is actively running: <br/>
-<img src="https://i.imgur.com/Ayh00zk.png" height="80%" width="80%" alt="Splunk Service"/>
+Established SSH connection from host machine to VPS on VULTR: <br/>
+<img src="https://i.imgur.com/ZCKGMaz.png" height="80%" width="80%" alt="SSH connection"/>
 <br />
 <br />
-Verified access to Splunk Web Interface er from Windows 10 Machine (Target-PC) and confirmed Splunk Server is working: <br/>
-<img src="https://i.imgur.com/1HluQbQ.png" height="80%" width="80%" alt="Splunk Web Interface"/>
+Installed WireGuard onto VPS and applied updates: <br/>
+<img src="https://i.imgur.com/EE2U7C2.png" height="80%" width="80%" alt="Installed WireGuard"/>
 <br />
 <br />
-Logged into Splunk and configured a new index to receive the logs and events from Windows 10 Machine and Domain Controller: <br/>
-<img src="https://i.imgur.com/v6MKyDF.png" height="80%" width="80%" alt="Configuered index"/>
+Generated WireGuard public and private keys: <br/>
+<img src="https://i.imgur.com/JXdDnlU.png" height="80%" width="80%" alt="Public and Private Keys"/>
 <br />
 <br />
-Installed Splunk Universal Forwarder and Sysmon and verified both services are running on both Windows 10 machine and Windows 2022 Server: <br/>
-<img src="https://i.imgur.com/a3qPoMf.png" height="80%" width="80%" alt="Installed Splunk Universal Forwarder and Sysmon"/>
+Installed WireGuard onto host machine and created new tunnel to generate a client public key : <br/>
+<img src="https://i.imgur.com/dyhyd4p.png" height="80%" width="80%" alt="Client public key"/>
 <br />
 <br />
-Verified that the new configured Index is revceiving logs and events from both Windows 10 Target Machine and Windows 2022 Server (ADDC01): <br/>
-<img src="https://i.imgur.com/cOR7tGT.png" height="80%" width="80%" alt="Windows 10 and Server forwarding logs and events"/>
-<img src="https://i.imgur.com/0nE1fOU.png" height="80%" width="80%" alt="Receiving events and logs"/>
+Configured the WireGuard network configuration file on VPS to use to establish a VPN connection: <br/>
+<img src="https://i.imgur.com/nx4ScqP.png" height="80%" width="80%" alt="VPS wireguard configuration file"/>
 <br />
 <br />
-Installed and configured Active Directory Domain Services on Windows 2022 Server and promoted server to domain Controller: <br/>
-<img src="https://i.imgur.com/wfBwrzN.png" height="80%" width="80%" alt="Active Directory Server"/>
+Configured WireGuard interface and other network parameters on host machine to establish VPN connection through VPS on VULTR: <br/>
+<img src="https://i.imgur.com/t52qUZN.png" height="80%" width="80%" alt="Host machine cconfiguration"/>
 <br />
 <br />
-Creating Organizational Units and new user accounts:  <br/>
-<img src="https://i.imgur.com/V9uJu89.png" height="80%" width="80%" alt="Organizational Units and User Accounts"/>
+Enabling IP Forwarding:  <br/>
+<img src="https://i.imgur.com/dnz0DSe.png" height="80%" width="80%" alt="enable ip forwarding"/>
 <br />
 <br />
-Logging into new user account on Windows 10 machine and verifying that it has joined the domain successfully: <br/>
-<img src="https://i.imgur.com/kutvOjK.png" height="80%" width="80%" alt="Logging into new user account"/>
+Adding NAT with iptables and configuring NAT with our network interface: <br/>
+<img src="https://i.imgur.com/TY0TyzC.png" height="80%" width="80%" alt="Configuring NAT and iptables"/>
 <br />
 <br />
-Verifying Hydra is installed onto Kali Linux Machine. Hydra is the password cracking tool that will be used to perform a brute-force attack against the target machine: <br/>
-<img src="https://i.imgur.com/wVCWQP4.png" height="80%" width="80%" alt="Installing Hydra"/>
+Installing iptables-persistent enabling iptables persistent: <br/>
+<img src="https://i.imgur.com/IdTc8NC.png" height="80%" width="80%" alt="Enabling iptables persistent"/>
+<img src="https://i.imgur.com/u2zg59A.png" height="80%" width="80%" alt="Enabling iptables persistent"/>
 <br />
 <br />
-Performing reconnaissance on Target-PC using nmap from the attacker machine (Kali Linux): <br/>
-<img src="https://i.imgur.com/0HFYGek.png" height="80%" width="80%" alt="Using Nmap to perform network reconnassance"/>
+Enabling WireGuard service and starting it. Verifying that the service is running : <br/>
+<img src="https://i.imgur.com/ntwfVUI.png" height="80%" width="80%" alt="Starting WireGuard Service"/>
 <br />
 <br />
-Using Kali Linux Attack Machine to perform brute-force attack using Hydra to exploit RDP service on Windows 10 host machine and steal credentials: <br/>
-<img src="https://i.imgur.com/c8MWWKK.png" height="80%" width="80%" alt="Launching attack"/>
+Activating WireGuard VPN from host machine: <br/>
+<img src="https://i.imgur.com/d2LF9E9.png" height="80%" width="80%" alt="Activating WireGuard"/>
 <br />
 <br />
-Analyzing the events received on Splunk. Performing networking monitoring and analysis:  <br/>
-<img src="https://i.imgur.com/2SBxY5L.png" height="80%" width="80%" alt="Splunk"/>
+Displaying WireGuard connection status from VPN server:  <br/>
+<img src="https://i.imgur.com/XjqvLxW.png" height="80%" width="80%" alt="WireGuard connection status"/>
 <br />
 <br />
-Identifying the source of the bruteforce attack on Splunk:  <br/>
-<img src="https://i.imgur.com/Fuz6RZK.png" height="80%" width="80%" alt="Splunk data and logs"/>
+Pining WireGuard VPN server and Google DNS server from host machine and to verify connectivity to the internet:  <br/>
+<img src="https://i.imgur.com/V2KTb2z.png" height="80%" width="80%" alt="pinging server"/>
 <br />
 <br />
-Performing deep researching and viewing additional information on Splunk about the brute-force attack: <br/>
-<img src="https://i.imgur.com/8kAjOxa.png" height="80%" width="80%" alt="Splunk data and logs"/>
+We can see the data transmission path from our VPN client to Google's DNS server: <br/>
+<img src="https://i.imgur.com/ceGDT7V.png" height="80%" width="80%" alt="Running tracert"/>
 <br />
 <br />
-Installing Atomic Red Team via Powershell to execute scripts for security testing: <br/>
-<img src="https://i.imgur.com/Isv0nee.png" height="80%" width="80%" alt="Installing Atomic Red Team"/>
+Verifying that our VPN tunnel is working by going to web browser from our host machine and verifying that our Public IP address is the IP address of our VULTR VPS public IP: <br/>
+<img src="https://i.imgur.com/SlN4tWX.png" height="80%" width="80%" alt="VULTR Public IP address"/>
 <br />
 <br />
-Setting an exclusion on the entire C-Drive of the Windows 10 host machine to prevent Microsoft Defender from detecting and removing the installed atomic red team files: <br/>
-<img src="https://i.imgur.com/ja4Tf4Y.png" height="80%" width="80%" alt="Setting exclusion on C-Drive"/>
-<br />
-<br />
-Using Atomic Red Team to generate data/logs by creating a new local user account and testing the security of Windows 10 target machine. T1110.001 is a script brute-force attack:  <br/>
-<img src="https://i.imgur.com/JCgKADe.png" height="80%" width="80%" alt="Executing scripts"/>
-<br />
-<br />
-Executing script to create a New Local Account on the network. T1136.001 is a script that creates a new LocalUserAccount:  <br/>
-<img src="https://i.imgur.com/QA6igfi.png" height="80%" width="80%" alt="Creating a new local user account"/>
-<img src="https://i.imgur.com/InyuARc.png" height="80%" width="80%" alt="Creating a new local user account"/>
-<br />
-<br />
-Analyzing the events recorded from Splunk to identify the new local account: <br/>
-<img src="https://i.imgur.com/qUneS2I.png" height="80%" width="80%" alt="New Local User"/>
-</p>
