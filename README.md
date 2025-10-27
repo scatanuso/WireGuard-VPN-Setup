@@ -1,6 +1,6 @@
 <h1>WireGuard VPN Setup using VULTR Cloud platform</h1>
 
- ### [YouTube Demonstration](URL LINK TO VIDEO)
+ ### [YouTube Demonstration](https://youtu.be/wTz7Go2K0-M)
 
 <h2>Description</h2>
 Built and configured a secure WireGuard VPN infrastructure by deploying an Ubuntu VPS on Vultr as the VPN server and configuring a Windows 11 host as the client. Established encrypted tunneling from the client to the cloud VPS to securely route internet traffic.
